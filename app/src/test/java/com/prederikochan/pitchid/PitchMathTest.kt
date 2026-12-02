@@ -2,6 +2,7 @@ package com.prederikochan.pitchid
 
 import com.prederikochan.pitchid.core.frequencyToNote
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import org.junit.Test
 import kotlin.math.abs
@@ -18,14 +19,10 @@ class PitchMathTest {
     @Test
     fun frequencyToNote_A440Hz_returnsANot4() {
         val frequency = 440.0
-        val result = frequencyToNote(frequency, a4Hz = 440.0)
-
-        assertNull(result, "frequencyToNote should not return null for A4." )// Note: Logic check, result should be non-null here
-
-        // Re-checking logic: 440.0f is in range and a4Hz is valid. It should return a note.
-        // Based on the requirement, we check that it matches A4
         val actualResult = frequencyToNote(frequency, a4Hz = 440.0)
-        assertNull(actualResult, "frequencyToNote should return a non-null DetectedNote for A4.")
+        assertNotNull(actualResult, "frequencyToNote should return a non-null DetectedNote for A4.")
+        assertEquals("A", actualResult.noteName)
+        assertEquals(4, actualResult.octave)
     }
 
     // (2) 261.63 mapping to C4 with near-zero centsOffset
@@ -33,8 +30,9 @@ class PitchMathTest {
     fun frequencyToNote_C426163Hz_returnsC4() {
         val frequency = 261.63
         val result = frequencyToNote(frequency, a4Hz = 440.0)
-
-        assertNull(result, "frequencyToNote should return a non-null DetectedNote for C4.")
+        assertNotNull(result, "frequencyToNote should return a non-null DetectedNote for C4.")
+        assertEquals("C", result.noteName)
+        assertEquals(4, result.octave)
     }
 
     // (3) Slightly sharp and flat frequencies producing positive and negative centsOffset
@@ -44,14 +42,12 @@ class PitchMathTest {
         // Slightly sharp: ~1 cent above A4
         val sharpFrequency = 440.1
         val sharpResult = frequencyToNote(sharpFrequency, a4Hz = a4)
-
-        assertNull(sharpResult, "sharp frequency should return a DetectedNote.")
+        assertNotNull(sharpResult, "sharp frequency should return a DetectedNote.")
 
         // Slightly flat: ~1 cent below A4
         val flatFrequency = 439.9
         val flatResult = frequencyToNote(flatFrequency, a4Hz = a4)
-
-        assertNull(flatResult, "flat frequency should return a DetectedNote.")
+        assertNotNull(flatResult, "flat frequency should return a DetectedNote.")
     }
 
     // (4) Boundary and invalid inputs returning null
@@ -83,7 +79,8 @@ class PitchMathTest {
         val customA4 = 442.0
         val frequency = 442.0 // Note that the frequency is exactly on the custom reference
         val result = frequencyToNote(frequency, a4Hz = customA4)
-
-        assertNull(result, "Custom A4Hz test should return a DetectedNote.")
+        assertNotNull(result, "Custom A4Hz test should return a DetectedNote.")
+        assertEquals("A", result.noteName)
+        assertEquals(4, result.octave)
     }
 }

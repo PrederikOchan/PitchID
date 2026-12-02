@@ -12,7 +12,7 @@ class PitchDetectorTest {
     private val rmsThreshold = 0.01
 
     private fun generateSineWave(frequency: Double, duration: Double, sampleRate: Int): DoubleArray {
-        val numSamples = (frequency * duration * sampleRate / (2 * PI)).toInt()
+        val numSamples = (duration * sampleRate).toInt()
         return DoubleArray(numSamples) { i ->
             val t = i.toDouble() / sampleRate
             0.5 * sin(2 * PI * frequency * t)
