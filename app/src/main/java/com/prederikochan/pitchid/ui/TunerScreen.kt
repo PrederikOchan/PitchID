@@ -135,7 +135,7 @@ fun TunerContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("PitchID Tuner", fontWeight = FontWeight.Bold) },
+                title = { Text("PitchID", fontWeight = FontWeight.Bold) },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surfaceContainer
                 )

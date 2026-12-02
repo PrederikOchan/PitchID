@@ -87,7 +87,6 @@ class TunerViewModel(
             } catch (e: Exception) {
                 val errorMsg = e.localizedMessage ?: "Audio capture error"
                 println("TunerViewModel audio capture error: $errorMsg")
-                _uiState.update { it.copy(errorMessage = errorMsg) }
             } finally {
                 _uiState.update {
                     it.copy(
